@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaiser Notice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#282820;color:#f3ead9;font-family:system-ui,sans-serif}
+button{cursor:pointer}
+.app{width:100%;max-width:1200px;margin:auto;overflow:hidden;border-radius:16px}
+.top{padding:13px 16px;background:#292820;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #514838}
+.brand{font:22px Georgia,serif;letter-spacing:2px;direction:ltr}
+.sub{font-size:9px;color:#b5a88e;letter-spacing:2px;direction:ltr}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.add{background:#c9a875;color:#29251c;border:0;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.add.secondary{background:#484438;color:#f1e5cd;border:1px solid #71644d}
+.board-frame{padding:11px;background:#51402d;box-shadow:inset 0 0 15px #17130f}
+.board{position:relative;min-height:660px;overflow:hidden;border:9px solid #735436;border-radius:5px;background-color:#a77c50;background-image:radial-gradient(ellipse at 20% 20%,#d0a47755,transparent 45%),radial-gradient(ellipse at 80% 70%,#69442b55,transparent 45%),repeating-linear-gradient(8deg,transparent 0 5px,#563a2410 6px,#f1d1a010 8px),linear-gradient(135deg,#b58b5e,#997047 55%,#b58b60);box-shadow:inset 0 0 35px #38231388}
+.board:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#4b321a24 .7px,transparent .9px);background-size:5px 5px}
+.card{position:absolute;width:clamp(112px,12%,116px);height:119px;padding:8px 8px 7px;background:#f1e5c9;color:#30251b;border-radius:16px;box-shadow:2px 4px 8px #24170f66;cursor:grab;user-select:none;display:flex;flex-direction:column;overflow:visible;touch-action:none}
+.card:after{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);height:10px;width:10px;border-radius:50%;background:#a44e38;border:2px solid #e8bba0;box-shadow:0 2px 3px #0005}
+.card .tag{font-size:8px;letter-spacing:.8px;font-weight:900;color:var(--text-color,#49321f);margin-bottom:4px;opacity:1}
+.card .ctitle{font:bold 12px/1.25 Georgia,serif;color:var(--text-color,#30251b);opacity:1;max-height:31px;overflow:hidden;overflow-wrap:anywhere}
+.card .preview{font-size:9px;font-weight:500;line-height:1.4;margin-top:5px;overflow:hidden;opacity:1;color:var(--text-color,#30251b);white-space:pre-wrap;overflow-wrap:anywhere}
+.card img{width:100%;height:53px;object-fit:cover;margin-top:5px;border:2px solid #fff9;pointer-events:none}
+.card .card-foot{margin-top:auto;font-size:7px;font-weight:700;color:var(--text-color,#49321f);opacity:1;padding-top:3px}
+.empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:340px;text-align:center;color:#f7e5c9;text-shadow:0 2px 4px #382313;pointer-events:none}
+.empty b{font:26px Georgia,serif}
+.empty p{font-size:12px;line-height:1.8}
+.bottom{display:flex;justify-content:space-between;gap:10px;padding:10px 5px 0;font-size:10px;color:#b9aa90;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;z-index:9999;background:#100e0bd9;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.dialog{background:#eee5d3;color:#393126;width:min(510px,100%);max-height:90%;overflow:auto;border-radius:12px;box-shadow:0 20px 70px #0009;position:relative;padding:22px}
+.dialog h2{font:25px Georgia,serif;margin:0 0 12px;overflow-wrap:anywhere}
+.dialog .body{white-space:pre-wrap;line-height:1.8;font-size:14px;overflow-wrap:anywhere;margin:12px 0}
+.dialog .bigimg{width:100%;max-height:340px;object-fit:contain;background:#ded5c5;border-radius:6px;margin:8px 0}
+.close{position:absolute;left:12px;top:10px;background:#ddd0b8;border:0;border-radius:50%;width:31px;height:31px;font-size:20px;color:#544631}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;border-top:1px solid #d0c3ab;padding-top:13px}
+.dlg-btn{border:0;border-radius:7px;padding:9px 14px;background:#62533d;color:white;font-size:12px;text-decoration:none;display:inline-block}
+.dlg-btn.gold{background:#ad8754}
+.dlg-btn.red{background:#994c40}
+.dlg-btn.web{background:#486b60}
+.field{display:block;width:100%;border:1px solid #c9b99d;background:#fffaf0;color:#352e23;padding:10px;border-radius:7px;margin:7px 0 13px;outline:none;font-size:13px}
+textarea.field{resize:vertical;min-height:110px}
+label{font-size:11px;color:#78694e;font-weight:700}
+.filebox{padding:11px;border:1px dashed #a9987b;border-radius:7px;margin:8px 0 12px;font-size:11px}
+.hint{font-size:10px;color:#98866a;margin-top:9px}
+.color-row{display:flex;align-items:center;gap:10px;margin:7px 0 14px}
+.color-row input{width:38px;height:30px;padding:2px;border:1px solid #c9b99d;border-radius:6px;background:#fffaf0;cursor:pointer}
+.color-label{font-size:11px;color:#78694e}
+.color-preview{width:30px;height:30px;border-radius:8px;border:1px solid #8d806b;display:inline-block;vertical-align:middle;margin-left:7px;box-shadow:0 2px 4px #0002}
+@media(max-width:520px){.board{min-height:650px}.card{width:clamp(105px,30%,116px);height:119px}.card img{height:48px}.brand{font-size:19px}.dialog{padding:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div><div class="brand">Kaiser Notice</div><div class="sub">YOUR PERSONAL MEMORY BOARD</div></div>
+    <div class="actions">
+      <button class="add" data-new="note">＋ ملاحظة</button>
+      <button class="add secondary" data-new="quote">❝ اقتباس</button>
+      <button class="add secondary" data-new="photo">▧ صورة</button>
+      <button class="add secondary" data-new="link">↗ لينك</button>
+    </div>
+  </div>
+  <div class="board-frame">
+    <div class="board" id="board">
+      <div class="empty" id="empty"><b>Your mind deserves a place.</b><p>ابدأ بإضافة أول ورقة إلى لوحتك.<br>كل فكرة تستحق مكانًا هنا.</p></div>
+    </div>
+  </div>
+  <div class="bottom"><span>✦ اسحب الأوراق لتغيير أماكنها</span><span id="status">● محفوظ تلقائيًا في هذا المتصفح</span></div>
+</div>
+<div id="overlay" class="overlay" style="display:none">
+  <div class="dialog"><button class="close" id="close">×</button><div id="content"></div></div>
+</div>
+<script>
+(()=>{
+const board=document.getElementById('board'),overlay=document.getElementById('overlay'),dialog=document.getElementById('content'),KEY='second_brain_board_v2';
+let data=[],drag=null,topZ=1;
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('status').textContent='● محفوظ تلقائيًا في هذا المتصفح'}catch(e){document.getElementById('status').textContent='تعذر الحفظ: مساحة التخزين ممتلئة'}}
+function close(){overlay.style.display='none'}
+document.getElementById('close').onclick=close;
+overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+function place(i){let w=board.clientWidth,h=board.clientHeight,cw=116,cols=Math.max(2,Math.floor((w-25)/(cw+12)));return{x:Math.min(15+(i%cols)*128+Math.random()*8,w-cw-8),y:Math.min(16+Math.floor(i/cols)*134+Math.random()*10,h-125)}}
+function render(){
+  board.querySelectorAll('.card').forEach(n=>n.remove());
+  document.getElementById('empty').style.display=data.length?'none':'block';
+  data.forEach(n=>{
+    let el=document.createElement('div');el.className='card';
+    el.style.cssText=`left:${n.x}px;top:${n.y}px;z-index:${n.z||1};background:${n.color||'#f1e5c9'};--text-color:${n.textColor||'#30251b'};transform:rotate(${n.rot||0}deg)`;
+    el.innerHTML=`<div class="tag">${{note:'THOUGHT',quote:'QUOTE',photo:'PHOTO',link:'LINK'}[n.type]||'THOUGHT'}</div><div class="ctitle">${esc(n.title||'بدون عنوان')}</div>${n.image?'<img alt="الصورة المرفقة">':''}${n.text?'<div class="preview"></div>':''}<div class="card-foot">${n.type==='link'?'↗ WEB LINK':'Kaiser Notice'}</div>`;
+    if(n.image)el.querySelector('img').src=n.image;
+    if(n.text)el.querySelector('.preview').textContent=n.text;
+    el.onclick=()=>{if(el.dataset.moved==='1'){el.dataset.moved='0';return}view(n.id)};
+    el.onpointerdown=e=>{if(e.button!==0)return;drag={id:n.id,sx:e.clientX,sy:e.clientY,x:n.x,y:n.y,moved:false};el.setPointerCapture(e.pointerId)};
+    el.onpointermove=e=>{if(!drag||drag.id!==n.id)return;let dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){n.x=Math.max(0,Math.min(board.clientWidth-el.offsetWidth,drag.x+dx));n.y=Math.max(0,Math.min(board.clientHeight-el.offsetHeight,drag.y+dy));el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.zIndex=++topZ;n.z=topZ;el.dataset.moved='1'}};
+    el.onpointerup=()=>{if(drag?.id===n.id){if(drag.moved)save();drag=null}};
+    el.onpointercancel=()=>drag=null;
+    board.appendChild(el);
+  });
+}
+function show(html){dialog.innerHTML=html;overlay.style.display='flex'}
+function validUrl(raw){try{let u=new URL(raw);return ['http:','https:'].includes(u.protocol)?u.href:null}catch(e){return null}}
+function view(id){
+  let n=data.find(x=>x.id===id);if(!n)return;
+  show(`<h2>${esc(n.title)}</h2>${n.image?`<img class="bigimg" src="${n.image}">`:''}${n.text?`<div class="body">${esc(n.text)}</div>`:''}${n.type==='link'?`<div class="body" dir="ltr" style="font-size:12px">${esc(n.url)}</div>`:''}<div class="dlg-actions">${n.type==='link'?'<button class="dlg-btn web" id="open">↗ Open Web</button>':''}<button class="dlg-btn gold" id="edit">✎ تعديل</button>${n.image?`<a class="dlg-btn" href="${n.image}" download="second-brain-image">↓ تحميل الصورة</a>`:''}<button class="dlg-btn red" id="delete">حذف الورقة</button></div>`);
+  if(n.type==='link')dialog.querySelector('#open').onclick=()=>{let u=validUrl(n.url);if(u)window.open(u,'_blank','noopener,noreferrer');else alert('الرابط غير صالح')};
+  dialog.querySelector('#edit').onclick=()=>form(n,n.type);
+  dialog.querySelector('#delete').onclick=()=>confirmDelete(id);
+}
+function compress(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onerror=reject;r.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
+function form(n,type){
+  type=type||n?.type||'note';let chosen=n?.color||'#f1e5c9',chosenText=n?.textColor||'#30251b';
+  show(`<h2>${n?'تعديل الورقة':type==='link'?'إضافة رابط':'ورقة جديدة'}</h2>
+  <label>العنوان</label><input class="field" id="title" maxlength="90" placeholder="العنوان..." value="${esc(n?.title||'')}">
+  ${type==='link'?`<label>رابط الموقع</label><input class="field" id="url" dir="ltr" placeholder="https://example.com" value="${esc(n?.url||'')}">`:''}
+  <label>المحتوى</label><textarea class="field" id="text" maxlength="5000" placeholder="اكتب هنا...">${esc(n?.text||'')}</textarea>
+  <label>لون الورقة</label>
+  <div class="color-row">
+    <input type="color" id="color" value="${chosen}" title="اختار لون الورقة">
+    <span class="color-label">اختار لون الورقة بنفسك</span>
+    <span class="color-preview" id="preview" style="background:${chosen}"></span>
+  </div>
+  <label>لون النص</label>
+  <div class="color-row">
+    <input type="color" id="textColor" value="${chosenText}" title="اختار لون النص">
+    <span class="color-label">اختار لون الكتابة على الورقة</span>
+    <span class="color-preview" id="textPreview" style="background:${chosenText}"></span>
+  </div>
+  <label>معاينة الورقة</label>
+  <div id="paperSample" style="width:100%;max-width:190px;min-height:62px;margin:0 0 13px;padding:12px;border-radius:14px;background:${chosen};color:${chosenText};box-shadow:2px 4px 8px #24170f33;font:bold 12px Georgia,serif;opacity:1">
+    معاينة لون الورقة
+    <div style="font:10px system-ui,sans-serif;margin-top:7px;color:${chosenText};opacity:1">Kaiser Notice</div>
+  </div>
+  ${type==='photo'||n?.image?`<label>الصورة</label><div class="filebox"><input id="file" type="file" accept="image/*"><div class="hint">تصغير تلقائي للصورة</div></div>${n?.image?'<button class="dlg-btn red" id="remove">إزالة الصورة</button>':''}`:''}
+  <div class="dlg-actions"><button class="dlg-btn gold" id="save">حفظ الورقة</button><button class="dlg-btn" id="cancel">إلغاء</button></div>`);
+  let image=n?.image||null,colorInput=dialog.querySelector('#color'),textColorInput=dialog.querySelector('#textColor');
+  colorInput.oninput=()=>{
+    dialog.querySelector('#preview').style.background=colorInput.value;
+    dialog.querySelector('#paperSample').style.background=colorInput.value;
+  };
+  textColorInput.oninput=()=>{
+    dialog.querySelector('#textPreview').style.background=textColorInput.value;
+    dialog.querySelector('#paperSample').style.color=textColorInput.value;
+    dialog.querySelector('#paperSample div').style.color=textColorInput.value;
+  };
+  let file=dialog.querySelector('#file');
+  if(n?.image)dialog.querySelector('#remove').onclick=()=>{image=null;dialog.querySelector('#remove').remove()};
+  if(file)file.onchange=async()=>{let f=file.files[0];if(!f)return;try{image=await compress(f);dialog.querySelector('.hint').textContent='تم تجهيز الصورة ✓'}catch(e){alert('تعذر قراءة الصورة')}};
+  dialog.querySelector('#cancel').onclick=()=>n?view(n.id):close();
+  dialog.querySelector('#save').onclick=()=>{
+    let title=dialog.querySelector('#title').value.trim(),text=dialog.querySelector('#text').value.trim(),url=type==='link'?validUrl(dialog.querySelector('#url').value.trim()):null;
+    if(!title)return alert('اكتب عنوان الورقة');
+    if(type==='link'&&!url)return alert('أدخل رابطًا صحيحًا');
+    if(!text&&!image&&type!=='link')return alert('أضف نصًا أو صورة');
+    if(n){n.title=title;n.text=text;n.image=image;n.url=url;n.type=type;n.color=colorInput.value;n.textColor=textColorInput.value}
+    else{let p=place(data.length);data.push({id:Date.now()+Math.random(),type,title,text,image,url,color:colorInput.value,textColor:textColorInput.value,x:p.x,y:p.y,z:++topZ,rot:Math.random()*4-2})}
+    save();render();close();
+  };
+}
+function confirmDelete(id){
+  let n=data.find(x=>x.id===id);
+  show(`<h2>حذف الورقة؟</h2><div class="body">هل تريد حذف «${esc(n.title)}»؟<br>لا يمكن التراجع.</div><div class="dlg-actions"><button class="dlg-btn red" id="yes">نعم، احذفها</button><button class="dlg-btn" id="no">إلغاء</button></div>`);
+  dialog.querySelector('#no').onclick=()=>view(id);
+  dialog.querySelector('#yes').onclick=()=>{data=data.filter(x=>x.id!==id);save();render();close()};
+}
+document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>form(null,b.dataset.new));
+try{let old=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(old))data=old;topZ=Math.max(1,...data.map(x=>x.z||1))}catch(e){}
+render();
+})();
+</script>
+</body>
+</html>
